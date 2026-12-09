@@ -6,6 +6,7 @@ import { App } from './App'
 import './index.css'
 import { startTelemetry } from './telemetry'
 
+// NaIA phase 0 gate check: first commit.
 startTelemetry()
 
 const root = document.getElementById('root')
