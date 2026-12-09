@@ -1,0 +1,47 @@
+# Check 3: the design gate.
+#
+# Copy this file to .github/workflows/design-gate.yml on the sandbox's main branch.
+#
+# It runs on `pull_request_target`, so GitHub uses the copy on main, not the copy in the
+# pull request: a pull request cannot edit its own gate. It checks out no code.
+#
+# Spike version: it decides by changed paths only. The real gate will also compare
+# screenshots, so that a refactor with no visual change does not wait for the owner.
+
+name: Design gate
+
+on:
+  # The audit flags this trigger because most uses check out and run the pull request's
+  # code with write access. This workflow checks out nothing: it only lists file names.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  gate:
+    name: Decide
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set the Design status on the head commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          files="$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')"
+          owner_paths='^(frontend/|\.claude/|\.github/|\.agents/|AGENTS\.md$|CLAUDE\.md$|scripts/cloud-setup\.sh$)'
+          if grep -qE "$owner_paths" <<<"$files"; then
+            state=pending
+            description="Waiting for the owner's approval"
+          else
+            state=success
+            description="No visual or control-path change"
+          fi
+          gh api "repos/$REPO/statuses/$SHA" \
+            -f state="$state" -f context=Design -f description="$description" >/dev/null
+          echo "Design=$state"
