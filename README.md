@@ -272,3 +272,5 @@ credential enrollment or revocation, and rollback on a restored copy of the data
 A line added by the NaIA phase 0 gate check.
 
 A line that starts the queue check.
+
+This line was added by a session launched from NaIA.
