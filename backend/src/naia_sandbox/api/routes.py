@@ -35,3 +35,13 @@ async def list_messages(conn: ConnectionDep) -> list[Message]:
     """Messages from the database, newest first."""
     rows = await conn.fetch("SELECT id, text, created_at FROM messages ORDER BY id DESC LIMIT 50")
     return [Message(**dict(row)) for row in rows]
+
+
+class Spike(BaseModel):
+    spike: int
+
+
+@router.get("/spike/one", tags=["spike"])
+async def spike_one() -> Spike:
+    """Test endpoint of the phase 0 checks."""
+    return Spike(spike=1)

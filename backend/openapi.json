@@ -53,6 +53,28 @@
           }
         }
       }
+    },
+    "/api/spike/one": {
+      "get": {
+        "tags": [
+          "spike"
+        ],
+        "summary": "Spike One",
+        "description": "Test endpoint of the phase 0 checks.",
+        "operationId": "spike_one_api_spike_one_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Spike"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -110,6 +132,19 @@
           "created_at"
         ],
         "title": "Message"
+      },
+      "Spike": {
+        "properties": {
+          "spike": {
+            "type": "integer",
+            "title": "Spike"
+          }
+        },
+        "type": "object",
+        "required": [
+          "spike"
+        ],
+        "title": "Spike"
       }
     }
   }
