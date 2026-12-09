@@ -53,6 +53,10 @@ the new development database before running `make setup`. Custom connection URLs
 | `make github-setup` | Creates the labels and the queue issue that agents work from (once; needs `gh`). |
 | `make help` | Lists every target. |
 
+## Spike
+
+This section is a test for the NaIA phase 0 checks.
+
 ## Deploy
 
 Pushing to `main` deploys; the CI must pass first. These one-time steps connect the services.
