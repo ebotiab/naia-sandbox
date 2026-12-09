@@ -21,7 +21,7 @@ test('says so when the API does not answer', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText(text.unavailable)
 })
 
-const GREEN = 'oklch(0.627 0.194 149.214)'
+const GREEN = 'oklch(0.527 0.154 150.069)'
 
 test('shows the main heading in green', async ({ page }) => {
   await mockApi(page, { 'GET /api/messages': { json: [] } })
@@ -31,7 +31,7 @@ test('shows the main heading in green', async ({ page }) => {
   ]) {
     await page.setViewportSize(size)
     await page.goto('/')
-    // Tailwind's green-600, as the browser computes it.
+    // Tailwind's green-700, as the browser computes it.
     await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', GREEN)
   }
 })
