@@ -76,3 +76,10 @@ async def test_with_an_origin_secret_only_requests_through_vercel_reach_the_api(
         # The platform's health check and the docs need no secret.
         assert (await http.get("/api/healthz")).status_code == 200
         assert (await http.get("/openapi.json")).status_code == 200
+
+
+async def test_spike_one() -> None:
+    async with client() as http:
+        response = await http.get("/api/spike/one")
+    assert response.status_code == 200
+    assert response.json() == {"spike": 1}
