@@ -75,6 +75,28 @@
           }
         }
       }
+    },
+    "/api/spike/two": {
+      "get": {
+        "tags": [
+          "spike"
+        ],
+        "summary": "Spike Two",
+        "description": "Second test endpoint of the phase 0 checks.",
+        "operationId": "spike_two_api_spike_two_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Spike"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

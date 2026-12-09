@@ -45,3 +45,9 @@ class Spike(BaseModel):
 async def spike_one() -> Spike:
     """Test endpoint of the phase 0 checks."""
     return Spike(spike=1)
+
+
+@router.get("/spike/two", tags=["spike"])
+async def spike_two() -> Spike:
+    """Second test endpoint of the phase 0 checks."""
+    return Spike(spike=2)
