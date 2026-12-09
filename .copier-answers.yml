@@ -1,0 +1,25 @@
+# Changes here will be overwritten by Copier; do not edit by hand. Update with `copier update`.
+_commit: v0.16.1
+_src_path: gh:ebotiab/full-stack-blueprint
+agent: none
+api_deploy: render
+api_public_url: https://naia-sandbox-api.onrender.com
+auth: none
+commit_style: gitmoji
+description: A FastAPI API with a React visor.
+docs: markdown
+email: none
+env_prefix: NAIA_SANDBOX_
+github_repo: ebotiab/naia-sandbox
+interface_language: en
+jobs: none
+logfire_region: eu
+package_name: naia_sandbox
+postgres_port: 5434
+project_name: NaIA sandbox
+project_slug: naia-sandbox
+type_checker: pyright
+ui: tailwind
+visor: page
+with_database: true
+with_frontend: true
