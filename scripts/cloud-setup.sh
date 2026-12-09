@@ -9,7 +9,7 @@
 #
 # What differs from a laptop, and what this does about it:
 #   - Docker may not be running: the image's own PostgreSQL is then started on the port the
-#     project expects (5434), with the user and password of docker-compose.yml.
+#     project expects (5437), with the user and password of docker-compose.yml.
 #   - Node comes with an older npm: frontend/.npmrc needs npm 11.10 or newer.
 #   - Playwright cannot download its browser (those hosts are outside the default network
 #     allowlist): the browser tests use the Chrome the image ships (E2E_CHROME_PATH).
@@ -67,7 +67,7 @@ if [ "$oldest" != "11.10.0" ]; then
 fi
 
 # PostgreSQL -------------------------------------------------------------------------------
-PORT=5434
+PORT=5437
 pg_ready() { command -v pg_isready >/dev/null 2>&1 && pg_isready -q -h localhost -p "$PORT"; }
 
 if ! pg_ready && ! docker info >/dev/null 2>&1; then

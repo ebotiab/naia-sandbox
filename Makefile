@@ -17,7 +17,7 @@ DB_NAME := $(shell bash scripts/db-name.sh)
 ifeq ($(strip $(DB_NAME)),)
 $(error Could not determine this checkout's database name)
 endif
-LOCAL_POSTGRES := postgresql://naia_sandbox:naia_sandbox@localhost:5434
+LOCAL_POSTGRES := postgresql://naia_sandbox:naia_sandbox@localhost:5437
 # pytest's throwaway database (emptied by the tests). The CI sets its own.
 TEST_DATABASE_URL ?= $(LOCAL_POSTGRES)/$(DB_NAME)-test
 STEPS := bash scripts/steps.sh

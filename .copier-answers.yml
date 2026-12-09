@@ -15,7 +15,7 @@ interface_language: en
 jobs: none
 logfire_region: eu
 package_name: naia_sandbox
-postgres_port: 5434
+postgres_port: 5437
 project_name: NaIA sandbox
 project_slug: naia-sandbox
 type_checker: pyright

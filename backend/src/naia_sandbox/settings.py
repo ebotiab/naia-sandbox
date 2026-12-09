@@ -11,7 +11,7 @@ PREFIX = "NAIA_SANDBOX_"
 _LOCAL_DB = "naia_sandbox"
 #: The docker-compose PostgreSQL. A git worktree has its own database there, which `make db-up`
 #: writes to the worktree's backend/.env (scripts/db-name.sh).
-LOCAL_DATABASE_URL = f"postgresql://{_LOCAL_DB}:{_LOCAL_DB}@localhost:5434/{_LOCAL_DB}"
+LOCAL_DATABASE_URL = f"postgresql://{_LOCAL_DB}:{_LOCAL_DB}@localhost:5437/{_LOCAL_DB}"
 
 
 class Settings(BaseSettings):

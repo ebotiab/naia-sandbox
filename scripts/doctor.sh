@@ -43,7 +43,7 @@ fi
 # with the container's user and password does the same job (scripts/cloud-setup.sh starts one).
 pg_without_docker() {
   command -v psql >/dev/null 2>&1 && PGPASSWORD=naia_sandbox \
-    psql -XAtq -h localhost -p 5434 -U naia_sandbox -d naia_sandbox -c 'SELECT 1' >/dev/null 2>&1
+    psql -XAtq -h localhost -p 5437 -U naia_sandbox -d naia_sandbox -c 'SELECT 1' >/dev/null 2>&1
 }
 
 if command -v docker >/dev/null 2>&1; then
@@ -52,13 +52,13 @@ if command -v docker >/dev/null 2>&1; then
     if docker compose version >/dev/null 2>&1; then ok "docker compose $(docker compose version --short)"
     else bad "docker compose is missing" "update Docker Desktop, or install the compose plugin: https://docs.docker.com/compose/install/"; fi
     # The local PostgreSQL port must be free, or already ours.
-    owner=$(docker ps --filter "publish=5434" --format '{{.Names}}' | head -n1)
+    owner=$(docker ps --filter "publish=5437" --format '{{.Names}}' | head -n1)
     if [ -n "$owner" ] && [ "$owner" != "naia-sandbox-postgres" ]; then
-      bad "port 5434 is used by the container $owner" "stop it, or move this project to a free port (commit your work first): copier update --defaults --data postgres_port=<port>"
-    elif [ -z "$owner" ] && (exec 3<>/dev/tcp/127.0.0.1/5434) 2>/dev/null; then
-      bad "port 5434 is used by another program" "stop it, or move this project to a free port (commit your work first): copier update --defaults --data postgres_port=<port>"
+      bad "port 5437 is used by the container $owner" "stop it, or move this project to a free port (commit your work first): copier update --defaults --data postgres_port=<port>"
+    elif [ -z "$owner" ] && (exec 3<>/dev/tcp/127.0.0.1/5437) 2>/dev/null; then
+      bad "port 5437 is used by another program" "stop it, or move this project to a free port (commit your work first): copier update --defaults --data postgres_port=<port>"
     else
-      ok "port 5434 is available for PostgreSQL"
+      ok "port 5437 is available for PostgreSQL"
     fi
     # Every checkout shares one Compose project, naia-sandbox (docker-compose.yml, `name:`;
     # COMPOSE_PROJECT_NAME overrides it). A container of the same name under another Compose
@@ -73,12 +73,12 @@ if command -v docker >/dev/null 2>&1; then
       fi
     done
   elif pg_without_docker; then
-    ok "PostgreSQL on localhost:5434, without Docker"
+    ok "PostgreSQL on localhost:5437, without Docker"
   else
     bad "docker is installed but its daemon is not running" "start Docker Desktop (or: sudo systemctl start docker)"
   fi
 elif pg_without_docker; then
-  ok "PostgreSQL on localhost:5434, without Docker"
+  ok "PostgreSQL on localhost:5437, without Docker"
 else
   bad "docker is not installed (needed for the local PostgreSQL)" "install Docker Desktop: https://docs.docker.com/get-docker/"
 fi

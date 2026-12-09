@@ -21,7 +21,7 @@ You need [uv](https://docs.astral.sh/uv/), [Node 26](https://nodejs.org) and [Do
 
 ```bash
 make doctor   # checks the tools and says how to fix what is missing
-make setup    # installs everything, starts PostgreSQL on :5434, migrates
+make setup    # installs everything, starts PostgreSQL on :5437, migrates
 make dev      # API on http://localhost:8000/api, visor on http://localhost:5173
 ```
 
@@ -177,7 +177,7 @@ computer, so you can start a task from a phone and come back to a pull request. 
 
 | On your computer | In a cloud session |
 | --- | --- |
-| PostgreSQL 18 in Docker (`docker-compose.yml`) | With no Docker running, the image's own PostgreSQL, started on the same port (5434) with the same user. An older major version: fine for the tests, and production keeps its own. |
+| PostgreSQL 18 in Docker (`docker-compose.yml`) | With no Docker running, the image's own PostgreSQL, started on the same port (5437) with the same user. An older major version: fine for the tests, and production keeps its own. |
 | Playwright downloads its Chromium | The Chrome the image ships (`E2E_CHROME_PATH`): Playwright's download hosts are outside the default network allowlist. |
 | Your npm | npm is updated to 11, which `frontend/.npmrc` needs. |
 | `make setup` by hand | The script runs it and prints one line with the result; the agent fixes what it reports before the task. |

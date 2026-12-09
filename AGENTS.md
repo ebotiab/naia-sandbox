@@ -33,7 +33,7 @@ and an update rewrites what the template improved ("Template updates").
   - `src/text.ts`: what the visor says (loading and error messages) and `LOCALE`, which formats dates (`interface_language`: `en`). A new user-facing string goes there, and the browser tests find elements by it (`text.signIn`), never by a copy of the words.
   - `src/**/*.test.ts`: unit tests (Vitest). `e2e/`: browser tests (Playwright). Every spec imports `test`, `expect` and `mockApi` from `./api.ts`, with the extension (`tsc -b` rejects `./api`). `mockApi(page, { 'GET /api/things': { json: [...] } })` answers `/api` itself, one line per route, and `api.sent('POST /api/things')` returns what the visor sent. Answering a request yourself with `page.route`, match on the URL's path (`(url) => url.pathname.startsWith('/api/')`): a `**/api/**` glob also catches Vite's `/src/api/…` modules, the page never loads, and that `test` fails saying so.
 - `Makefile`: one target per task (below); `project.mk`, which it includes, holds the targets and check steps the project adds. `scripts/`: what the Makefile runs (`doctor.sh`, `steps.sh`, `check-skills.sh`, `check-file-names.sh`, `db-name.sh`, `github-setup.sh`) and `cloud-setup.sh`, which prepares a cloud session; `.claude/settings.json` holds the `SessionStart` hook that runs it, and it does nothing on a laptop.
-- `docker-compose.yml`: the local PostgreSQL 18 on port 5434, one Compose project (`naia-sandbox`) shared by every checkout of the repository.
+- `docker-compose.yml`: the local PostgreSQL 18 on port 5437, one Compose project (`naia-sandbox`) shared by every checkout of the repository.
 - `.github/workflows/ci.yml`: the CI; `.github/scripts/what-changed.sh` decides which half a pull request can affect. `make check` audits the workflows with zizmor: keep `persist-credentials: false` on checkouts and pinned actions. Its `ty preview` job is informational: it never fails. `.github/dependabot.yml`: weekly grouped dependency updates. `.github/ISSUE_TEMPLATE/task.yml`: the issue form, with the sections of "Issues" below.
 - `render.yaml`: the Render Blueprint of the API. `backend/Dockerfile`: its image.
 - `frontend/vercel.json`: the visor on Vercel; it proxies `/api` to the API, so there is no CORS.
@@ -129,7 +129,7 @@ Claude Code cloud session, and another tool's environment runs `bash scripts/clo
 
 - If that line says "NOT fully ready", fix it first (it names the log) and include the fix to
   `scripts/cloud-setup.sh` in your pull request: the next session should not hit it again.
-- Docker may not be running. PostgreSQL then already answers on port 5434 and `make` uses it;
+- Docker may not be running. PostgreSQL then already answers on port 5437 and `make` uses it;
   it is the image's version, an older major than production's, which is fine for the tests.
 - The browser tests use the image's Chrome (`E2E_CHROME_PATH`): Playwright cannot download its own.
 - `gh pr …` and `gh issue …` are refused (the session's GitHub access does not include the API
