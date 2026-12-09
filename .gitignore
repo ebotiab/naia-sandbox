@@ -25,3 +25,6 @@ playwright-report/
 # Editors and OS
 .DS_Store
 .idea/
+
+# Pictures of the screens taken by the browser tests with SHOTS=1 (frontend/e2e/shots.ts)
+frontend/shots*/

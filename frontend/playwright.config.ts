@@ -24,6 +24,20 @@ async function freePort(): Promise<number> {
 process.env.E2E_PORT ??= String(await freePort())
 const port = Number(process.env.E2E_PORT)
 const baseURL = `http://127.0.0.1:${port}`
+// For the pictures of SHOTS=1 (e2e/shots.ts), which must come out the same every time. The
+// browser draws a page in tiles and redraws only the part of a tile that changed, so the smoothed
+// edge of a shape can come out a shade different from run to run. So: the whole tile again, and
+// one tile a layer. SHOTS_FLAGS=0 leaves them out, to measure what they change.
+const SHOTS_ARGS =
+  process.env.SHOTS === '1' && process.env.SHOTS_FLAGS !== '0'
+    ? [
+        '--disable-partial-raster',
+        '--default-tile-width=8192',
+        '--default-tile-height=8192',
+        '--max-untiled-layer-width=8192',
+        '--max-untiled-layer-height=8192',
+      ]
+    : []
 
 export default defineConfig({
   testDir: './e2e',
@@ -43,9 +57,10 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     // Where Playwright cannot download its own browser (a cloud coding session), E2E_CHROME_PATH
     // names a Chrome that is already installed (scripts/cloud-setup.sh sets it).
-    launchOptions: process.env.E2E_CHROME_PATH
-      ? { executablePath: process.env.E2E_CHROME_PATH }
-      : {},
+    launchOptions: {
+      ...(process.env.E2E_CHROME_PATH ? { executablePath: process.env.E2E_CHROME_PATH } : {}),
+      args: SHOTS_ARGS,
+    },
   },
   webServer: {
     command: `npm run dev -- --port ${port} --strictPort --host 127.0.0.1`,

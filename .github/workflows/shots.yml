@@ -1,0 +1,81 @@
+# A spike for NaIA (phase 0, check 4): do the screenshots of SHOTS=1 (frontend/e2e/shots.ts) come
+# out the same from run to run on GitHub's runners? The job takes them five times with the drawing
+# settings of playwright.config.ts (SHOTS_ARGS) and five times without, and compares the files.
+# It fails only when the runs with the settings differ; the runs without are for information.
+name: Screenshots
+
+on:
+  pull_request:
+    paths:
+      - frontend/**
+      - .github/workflows/shots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    name: Screenshots are the same every time
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Dependencies (npm ci)
+        run: npm ci
+      # Only the browser: the runner image already has Chromium's system libraries.
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Take the screenshots five times with the drawing settings and five without
+        shell: bash
+        run: |
+          start=$(date +%s)
+          for flags in 1 0; do
+            for run in 1 2 3 4 5; do
+              SHOTS=1 SHOTS_FLAGS=$flags SHOTS_DIR="shots-f$flags-$run" npx playwright test --reporter=dot
+            done
+          done
+          echo "seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_ENV"
+      - name: Compare the runs
+        shell: bash
+        run: |
+          {
+            echo "### Screenshots: versions of each file in five runs"
+            echo "Runner: $(uname -srm) · image $ImageOS $ImageVersion · ten runs took ${seconds}s"
+            echo
+            echo "| File | With the settings | Without | SHA-256 with the settings (run 1) |"
+            echo "|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          differ=0
+          while read -r file; do
+            with=$(sha256sum shots-f1-*/"$file" | cut -d' ' -f1 | sort -u | wc -l)
+            without=$(sha256sum shots-f0-*/"$file" | cut -d' ' -f1 | sort -u | wc -l)
+            sum=$(sha256sum "shots-f1-1/$file" | cut -d' ' -f1)
+            echo "| $file | $with | $without | \`$sum\` |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$sum  $file" >> shots-f1-1/SHA256SUMS
+            [ "$with" -eq 1 ] || differ=1
+          done < <(cd shots-f1-1 && find . -name '*.png' | sort)
+          cat "$GITHUB_STEP_SUMMARY"
+          [ "$differ" -eq 0 ] || { echo "::error::The screenshots differ between runs of the same code."; exit 1; }
+      - name: Keep one set of screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: frontend/shots-f1-1
+          retention-days: 7
+          if-no-files-found: error
