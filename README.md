@@ -260,3 +260,7 @@ migration files from Git and remove the newly generated, unapplied sign-in boots
 new forward migration that preserves account IDs and references. Rehearse account mapping,
 credential enrollment or revocation, and rollback on a restored copy of the database. See
 [Switching sign-in modes with existing accounts](https://github.com/ebotiab/full-stack-blueprint/blob/main/docs/choosing-your-options.md#switching-sign-in-modes-with-existing-accounts).
+
+## Gate check
+
+A line added by the NaIA phase 0 gate check.
