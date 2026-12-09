@@ -83,3 +83,10 @@ async def test_spike_one() -> None:
         response = await http.get("/api/spike/one")
     assert response.status_code == 200
     assert response.json() == {"spike": 1}
+
+
+async def test_spike_two() -> None:
+    async with client() as http:
+        response = await http.get("/api/spike/two")
+    assert response.status_code == 200
+    assert response.json() == {"spike": 2}
