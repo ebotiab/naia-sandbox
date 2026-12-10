@@ -16,6 +16,19 @@ the markers, so `copier update` cannot conflict there; the rest of the file is t
 and an update rewrites what the template improved ("Template updates").
 
 <!-- project:start -->
+This repository is NaIA's sandbox: a place to try, with real sessions, what NaIA does for its
+owner. Nothing here is a product.
+
+**Rules of this project.**
+
+- `main` requires the status `Review` (`.github/workflows/review-gate.yml`; NaIA's
+  `docs/review-gate/README.md` explains it): right after opening a pull request, and after
+  every push to it, follow the `get-it-reviewed` skill. The task is not done while `Review` is
+  pending or failing.
+- Never set `Review` or `Design`, never edit, delete or resolve the reviewer's comments, never
+  write `@codex` followed by anything but `review`, and never write a `naia:pass` or a
+  `naia:answer`: those are the owner's, written by NaIA.
+- To ask the owner anything, use the `ask-the-owner` skill.
 <!-- project:end -->
 
 ## Where things are
