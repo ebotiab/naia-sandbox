@@ -58,6 +58,7 @@ the new development database before running `make setup`. Custom connection URLs
 
 - Para pedir un cambio, descríbelo con tus palabras en NaIA: una sesión lo construye y te lo enseña en un pull request.
 - Antes de que se escriba código, pide primero el plan, léelo y apruébalo: el trabajo empieza solo cuando tú das el visto bueno.
+- Si la sesión te necesita, te hace una pregunta que aparece como una tarjeta: respóndela y el trabajo continúa.
 
 ## Spike
 
