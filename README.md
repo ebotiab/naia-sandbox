@@ -274,3 +274,5 @@ A line added by the NaIA phase 0 gate check.
 A line that starts the queue check.
 
 This line was added by a session launched from NaIA.
+
+This sandbox was used to try NaIA's "Ask for a change" on 10 December 2026.
