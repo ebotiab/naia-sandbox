@@ -54,6 +54,10 @@ the new development database before running `make setup`. Custom connection URLs
 | `make github-setup` | Creates the labels and the queue issue that agents work from (once; needs `gh`). |
 | `make help` | Lists every target. |
 
+## Cómo se usa este sandbox
+
+- Para pedir un cambio, descríbelo con tus palabras en NaIA: una sesión lo construye y te lo enseña en un pull request.
+
 ## Spike
 
 This section is a test for the NaIA phase 0 checks.
