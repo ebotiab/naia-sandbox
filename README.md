@@ -6,6 +6,7 @@ A FastAPI API with a React visor.
 The template never changes them, so `copier update` cannot conflict there ("Template updates"). -->
 
 <!-- project:start -->
+Este repositorio es un sandbox donde se prueba cómo NaIA planifica y construye cambios en una API FastAPI con un visor React.
 <!-- project:end -->
 
 - **API**: FastAPI on Python 3.14, PostgreSQL through asyncpg with plain SQL migrations, traces in Logfire.
