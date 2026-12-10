@@ -57,6 +57,7 @@ the new development database before running `make setup`. Custom connection URLs
 ## Cómo se usa este sandbox
 
 - Para pedir un cambio, descríbelo con tus palabras en NaIA: una sesión lo construye y te lo enseña en un pull request.
+- Antes de que se escriba código, pide primero el plan, léelo y apruébalo: el trabajo empieza solo cuando tú das el visto bueno.
 
 ## Spike
 
