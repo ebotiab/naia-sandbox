@@ -92,6 +92,8 @@ export interface components {
         Health: {
             /** Status */
             status: string;
+            /** Name */
+            name: string;
             /** Version */
             version: string;
             /** Commit */

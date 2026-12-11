@@ -11,9 +11,13 @@ from .deps import ConnectionDep
 
 router = APIRouter()
 
+#: The app's name, as /api/healthz reports it.
+APP_NAME = "NaIA sandbox"
+
 
 class Health(BaseModel):
     status: str
+    name: str
     version: str
     commit: str | None
 
@@ -27,7 +31,7 @@ class Message(BaseModel):
 @router.get("/healthz", tags=["system"])
 async def healthz() -> Health:
     """Liveness check for the platform; it does not touch the database."""
-    return Health(status="ok", version=__version__, commit=deployed_commit())
+    return Health(status="ok", name=APP_NAME, version=__version__, commit=deployed_commit())
 
 
 @router.get("/messages", tags=["messages"])

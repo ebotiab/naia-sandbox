@@ -22,7 +22,8 @@ async def test_healthz() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert set(body) == {"status", "version", "commit"}
+    assert body["name"] == "NaIA sandbox"
+    assert set(body) == {"status", "name", "version", "commit"}
 
 
 async def test_responses_are_not_cached_by_default() -> None:

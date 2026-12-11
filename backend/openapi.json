@@ -107,6 +107,10 @@
             "type": "string",
             "title": "Status"
           },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
           "version": {
             "type": "string",
             "title": "Version"
@@ -126,6 +130,7 @@
         "type": "object",
         "required": [
           "status",
+          "name",
           "version",
           "commit"
         ],
