@@ -308,3 +308,5 @@ This line was added by a session launched from NaIA.
 This sandbox was used to try NaIA's "Ask for a change" on 10 December 2026.
 
 *Probar hoy, mejorar mañana*
+
+Codex check 9a.
