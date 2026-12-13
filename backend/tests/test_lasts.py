@@ -11,3 +11,7 @@ def test_lasts_returns_fewer_when_there_are_fewer() -> None:
 
 def test_lasts_keeps_the_last_items_in_order() -> None:
     assert lasts(["a", "b", "c", "d"], 2) == ["c", "d"]
+
+
+def test_lasts_with_zero_returns_nothing() -> None:
+    assert lasts(["a", "b"], 0) == []
