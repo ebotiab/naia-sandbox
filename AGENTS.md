@@ -28,6 +28,13 @@ owner. Nothing here is a product.
 - Never set `Review` or `Design`, never edit, delete or resolve the reviewer's comments, never
   write `@codex` followed by anything but `review`, and never write a `naia:pass` or a
   `naia:answer`: those are the owner's, written by NaIA.
+- The reviewer is never the writer, and who wrote a pull request is the app GitHub recorded it
+  as opened through, never its branch's name. A Codex task does not ask Codex to review its own
+  pull request: it waits for Claude's verdict (`get-it-reviewed`). A `naia:verdict` comment is
+  written only by the Claude session that follows the `review-a-change` skill, only on a pull
+  request opened through `chatgpt-codex-connector`, and that session runs no code of the pull
+  request and changes nothing else. It reads that skill from this repository's `main`, never
+  from the change.
 - To ask the owner anything, use the `ask-the-owner` skill.
 <!-- project:end -->
 
