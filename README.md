@@ -312,3 +312,4 @@ This sandbox was used to try NaIA's "Ask for a change" on 10 December 2026.
 Codex check 9a.
 
 Codex check 9c.
+Codex trial 28a.
