@@ -20,3 +20,9 @@ test('says so when the API does not answer', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('alert')).toHaveText(text.unavailable)
 })
+
+test('shows the footer line on the home page', async ({ page }) => {
+  await mockApi(page, { 'GET /api/messages': { json: [] } })
+  await page.goto('/')
+  await expect(page.getByRole('contentinfo')).toHaveText(text.footer)
+})
