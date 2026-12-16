@@ -1,5 +1,6 @@
 import { text } from '../src/text.ts'
 import { expect, mockApi, test } from './api.ts'
+import { shot } from './shots.ts'
 
 // The test answers /api itself: it checks the visor, not the API (that is pytest's job).
 test('lists the messages from the API', async ({ page }) => {
@@ -13,10 +14,12 @@ test('lists the messages from the API', async ({ page }) => {
   await expect(messages.getByRole('listitem')).toHaveText([
     'Hello from the test 18 Nov 2026, 10:05',
   ])
+  await shot(page, 'home')
 })
 
 test('says so when the API does not answer', async ({ page }) => {
   await mockApi(page, { 'GET /api/messages': { status: 503, json: { detail: 'down' } } })
   await page.goto('/')
   await expect(page.getByRole('alert')).toHaveText(text.unavailable)
+  await shot(page, 'home-unavailable')
 })
