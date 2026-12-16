@@ -27,6 +27,7 @@ export function App() {
   return (
     <main>
       <h1>{document.title}</h1>
+      <p>{text.spikeOne}</p>
       {state.status === 'loading' && <p>{text.loading}</p>}
       {state.status === 'error' && <p role="alert">{text.unavailable}</p>}
       {state.status === 'ready' && (

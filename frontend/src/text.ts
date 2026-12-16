@@ -6,6 +6,7 @@
 export const LOCALE = 'en-GB'
 
 export const text = {
+  spikeOne: 'Spike one',
   loading: 'Loading…',
   unavailable: 'The API is not responding. Try again later.',
 }

@@ -20,3 +20,9 @@ test('says so when the API does not answer', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('alert')).toHaveText(text.unavailable)
 })
+
+test('shows the Spike one line under the main heading', async ({ page }) => {
+  await mockApi(page, { 'GET /api/messages': { json: [] } })
+  await page.goto('/')
+  await expect(page.getByText(text.spikeOne)).toBeVisible()
+})
