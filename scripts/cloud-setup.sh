@@ -95,6 +95,9 @@ fi
 # Browser for Playwright -------------------------------------------------------------------
 # Without one, `make setup` tries Playwright's own download and reports it if that fails.
 chrome=${CHROME_PATH:-/usr/bin/google-chrome}
+if [ -z "${CHROME_PATH:-}" ] && [ ! -x "$chrome" ] && [ -x /usr/bin/chromium ]; then
+  chrome=/usr/bin/chromium
+fi
 if [ -x "$chrome" ]; then
   keep E2E_CHROME_PATH "$chrome"
 fi
